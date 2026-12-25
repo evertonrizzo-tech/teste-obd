@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste OBD A3</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:720px;padding:16px;background:#17191b;color:#f6f7f7;font:16px/1.45 -apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+summary{min-height:44px;display:flex;align-items:center;color:#adb5ba}h3{font-size:16px;margin:18px 0 4px}h1{font-size:26px;line-height:1.1;margin:0 0 4px}h2{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 10px;color:#adb5ba}
+button{font:inherit;font-weight:600;min-height:48px;width:100%;border:0;border-radius:10px;background:#33393d;color:#fff;margin:4px 0}
+button:disabled{opacity:.4}#con{background:#e3132f}
+#st{padding:10px 12px;border-radius:10px;background:#23272a;margin:10px 0;color:#f6f7f7}
+.r{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #3a4044;padding:9px 0}
+.r small{display:block;color:#adb5ba;overflow-wrap:anywhere}.r b{font-size:20px;white-space:nowrap}
+.r input{width:26px;height:26px;flex:none;accent-color:#e3132f;align-self:center}.r>div{flex:1}.g{border-top:1px solid #3a4044;padding:10px 0}.g div{display:flex;gap:8px}
+.no b{color:#ff8a98;font-size:16px}
+textarea{width:100%;height:180px;background:#0f1112;color:#d9dfe2;border:1px solid #3a4044;border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,monospace}
+</style></head><body>
+<h1>Teste OBD A3</h1>
+<p>Versão 5. Somente leitura. Use com o carro parado, em local aberto.</p>
+<button id="con">1. Conectar ao USCAN</button>
+<div id="st" role="status">Desconectado</div>
+<button id="t1" disabled>2. Testar os canais</button>
+<button id="t2" disabled>3. Otimizar velocidade (40 s)</button>
+<button id="live" disabled>4. Gravar dados</button>
+<details><summary>Varredura (só se faltar algum canal)</summary><button id="v0" disabled>Varredura do motor</button><button id="v1" disabled>Varredura do câmbio</button></details>
+<h2>Canais</h2><p>Marque só o que quer gravar. Menos canais, leitura mais rápida.</p><div id="ch"></div>
+<h2>Velocidade</h2><div id="vel"><p>Ainda não medida.</p></div>
+<h2>Gravações</h2><p>Ficam salvas neste iPhone até você apagar. Exporte as importantes.</p><div id="gr"></div>
+<h2>Relatório</h2>
+<p>No fim, copie e cole na conversa.</p>
+<button id="cp">Copiar relatório</button>
+<textarea id="rep" readonly aria-label="Relatório"></textarea>
+<script>{
+const $=i=>document.getElementById(i);
+const u=(a,b)=>a*256+b, s=(a,b)=>{const v=u(a,b);return v>32767?v-65536:v};
+// id, nome, pedido, fórmula, unidade, casas. Texto solto abre um grupo. Endereços "22" vêm das listas públicas
+// bri3d/MQBSimosLogVariables, bri3d/VW_Flash e Switchleg1/SimosTools. m=1 é o módulo do câmbio (7E1).
+let gg='';const C=['Motor',
+['rpm','Rotação','010C',(a,b)=>u(a,b)/4,'rpm',0],
+['kmh','Velocidade','010D',a=>a,'km/h',0],
+['ped','Pedal','221070',(a,b)=>u(a,b)/10.24,'%',0],
+['bor','Borboleta','0111',a=>a*100/255,'%',1],
+['mar','Marcha (ECU)','22210F',(a,b)=>u(a,b),'',0],
+['tq','Torque (modelo ECU)','22437C',(a,b)=>s(a,b)*.1,'Nm',1],
+['tqsp','Torque solicitado','224380',(a,b)=>s(a,b)*.1,'Nm',1],
+['agua','Água','0105',a=>a-40,'°C',0],
+['oleo','Óleo do motor','22202F',(a,b)=>(u(a,b)-2731.4)/10,'°C',1],
+['iat','Ar de admissão','010F',a=>a-40,'°C',0],
+['flap','Flap do coletor (posição)','22295C',a=>a,'',0],
+'Turbo',
+['boost','Boost real','22202A',(a,b)=>u(a,b)*.001,'bar abs',3],
+['boostsp','Boost solicitado','222029',(a,b)=>u(a,b)*.001,'bar abs',3],
+['map','Pressão no coletor','2239C0',(a,b)=>u(a,b)*.001,'bar abs',3],
+['baro','Pressão barométrica','0133',a=>a/100,'bar abs',2],
+['wg','Wastegate real','2239A2',(a,b)=>u(a,b)*.01,'%',1],
+['wgsp','Wastegate solicitada','2239A3',(a,b)=>u(a,b)*.01,'%',1],
+['turbo','Rotação do turbo','221040',(a,b)=>u(a,b)/163.84,'mil rpm',1],
+'Combustível',
+['baixa','Baixa real','222025',(a,b)=>u(a,b)*.001,'bar',2],
+['baixasp','Baixa solicitada','222932',(a,b)=>u(a,b)*.001,'bar',2],
+['bomba','Bomba de baixa (comando)','222028',(a,b)=>u(a,b)*.01,'%',1],
+['alta','Alta real','222027',(a,b)=>u(a,b)*.1,'bar',1],
+['altasp','Alta solicitada','22293B',(a,b)=>u(a,b)*.1,'bar',1],
+['alta2','Alta real (PID OBD)','22F423',(a,b)=>u(a,b)*.1,'bar',1],
+['lam','Lambda real','2210C0',(a,b)=>u(a,b)/1024,'λ',3],
+['lamsp','Lambda solicitada','221456',(a,b)=>u(a,b)/1024,'λ',3],
+['stft','Correção curta','0106',a=>a/1.28-100,'%',1],
+['ltft','Correção longa','0107',a=>a/1.28-100,'%',1],
+'Ignição',
+['mis','Falhas de ignição (total)','222904',(a,b)=>u(a,b),'',0],
+['k1','Correção ignição cil. 1','22200A',(a,b)=>s(a,b)*.01,'°',2],
+['k2','Correção ignição cil. 2','22200B',(a,b)=>s(a,b)*.01,'°',2],
+['k3','Correção ignição cil. 3','22200C',(a,b)=>s(a,b)*.01,'°',2],
+['k4','Correção ignição cil. 4','22200D',(a,b)=>s(a,b)*.01,'°',2],
+['ign','Ponto de ignição','222004',(a,b)=>s(a,b)*.01,'°',2],
+'Câmbio',
+['tol','Óleo do câmbio','222104',(a,b)=>s(a,b),'°C',0],
+['c1p','Pressão embreagem 1','2238EB',(a,b)=>u(a,b)*.01,'bar',2],
+['c2p','Pressão embreagem 2','2238EA',(a,b)=>u(a,b)*.01,'bar',2],
+['c1i','Corrente embreagem 1','223835',(a,b)=>u(a,b)*.1,'mA',0],
+['c2i','Corrente embreagem 2','22383E',(a,b)=>u(a,b)*.1,'mA',0],
+['c1t','Torque embreagem 1','22382E',(a,b)=>s(a,b)/20,'Nm',0],
+['c2t','Torque embreagem 2','223838',(a,b)=>s(a,b)/20,'Nm',0],
+['e1','Eixo de entrada 1','22380C',(a,b)=>u(a,b),'rpm',0],
+['e2','Eixo de entrada 2','22380D',(a,b)=>u(a,b),'rpm',0]
+].flatMap(x=>{if(typeof x=='string'){gg=x;return[]}const[id,n,q,f,un,d]=x;return[{id,n,q,f,un,d,len:f.length,g:gg,m:gg=='Câmbio'?1:0}]});
+// serviços BLE mais comuns em adaptadores ELM327
+const L=n=>`0000${n}-0000-1000-8000-00805f9b34fb`;
+const SV=['fff0','ffe0','18f0','ffe5','fee7','ff00','ae30','abf0'].map(L).concat(['e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','6e400001-b5a3-f393-e0a9-e50e24dcca9e','0000fee0-0000-1000-8000-00805f9b34fb']);
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+let sel;try{sel=JSON.parse(localStorage.getItem('obdSel5'))}catch(e){}
+if(!Array.isArray(sel))sel=['rpm','boost','boostsp','baixa','baixasp','bomba','alta','lam','mis'];
+let wr,buf='',done=null,dev,busy=false,run=false,log=[],res={};
+const st=t=>{$('st').textContent=t};
+const say=t=>{log.push(t);$('rep').value=log.join('\n')};
+const on=v=>['t1','t2','live','v0','v1'].forEach(i=>$(i).disabled=!v);
+
+function rx(e){const v=e.target.value;buf+=new TextDecoder().decode(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));if(buf.includes('>')&&done){const d=done;done=null;d()}}
+// trava: só comandos AT de configuração e pedidos de leitura (01 e 22) saem daqui
+const OK=/^(AT(Z|I|DPN|E0|L0|S0|H0|SP6|AT[12]|SH7E[01])|01[0-9A-F]{2}[1-9]?|22([0-9A-F]{4}){1,3}[1-9]?)$/;
+// ajustes de velocidade, aceitos só se medidos sem falha neste adaptador
+const CF0={nr:false,one:false,at2:false,grp:false,gt:false,f4:[]};let cf={...CF0};
+try{const o=JSON.parse(localStorage.getItem('obdCf5'));if(o&&Array.isArray(o.f4))cf={...CF0,...o}}catch(e){}
+async function cmd(c,ms=2000){
+ if(!OK.test(c))throw Error('Comando bloqueado: '+c);
+ if(!wr)throw Error('Adaptador desconectado');
+ buf='';let to=false;const p=new Promise(r=>{done=r;setTimeout(()=>{if(done===r){done=null;to=true;r()}},ms)});
+ const b=new TextEncoder().encode(c+'\r');
+ if(cf.nr&&wr.properties.writeWithoutResponse&&wr.writeValueWithoutResponse)await wr.writeValueWithoutResponse(b);
+ else if(wr.properties.write&&wr.writeValueWithResponse)await wr.writeValueWithResponse(b);
+ else if(wr.properties.writeWithoutResponse&&wr.writeValueWithoutResponse)await wr.writeValueWithoutResponse(b);
+ else await wr.writeValue(b);
+ await p;if(to){await sleep(400);return 'SEM RESPOSTA '+buf.trim()}
+ return buf.replace(/[>\0]/g,'').replace(/[\r\n]+/g,' ').trim()}
+function parse(c,raw){const h=raw.replace(/\s/g,'').toUpperCase(),k=(c.q[0]=='0'?'4':'6')+c.q.slice(1),i=h.indexOf(k);
+ if(i<0){const m=h.match(/7F(01|22)([0-9A-F]{2})/);return{err:m?'Recusado pela ECU ('+m[2]+')':/NODATA/.test(h)?'Sem dados':/\?/.test(h)?'Comando não aceito':/UNABLE|CANERROR|BUS/.test(h)?'Sem comunicação':'Sem resposta'}}
+ const d=h.slice(i+k.length,i+k.length+c.len*2);if(!/^[0-9A-F]+$/.test(d)||d.length<c.len*2)return{err:'Resposta incompleta'};
+ return{v:c.f(...d.match(/../g).map(x=>parseInt(x,16)))}}
+// junta respostas longas do ELM: "00D 0:6220... 1:29..."
+function flat(raw){const t=raw.toUpperCase(),m=t.match(/([0-9A-F]{3})\s+0:/);if(!m)return t.replace(/\s/g,'');
+ return t.slice(m.index+3).trim().split(/\s*[0-9A-F]:\s*/).join('').replace(/\s/g,'').slice(0,parseInt(m[1],16)*2)}
+let hd=0;const mod=async m=>{if(hd!=m){await cmd(m?'ATSH7E1':'ATSH7E0');hd=m}};
+const did=c=>c.q[0]=='2'?c.q.slice(2):'F4'+c.q.slice(2);
+const frames=g=>{const n=1+g.reduce((a,c)=>a+2+c.len,0);return n<=7?1:1+Math.ceil((n-6)/7)};
+async function readG(g){ // um pedido com até 3 canais
+ await mod(g[0].m);
+ if(g.length==1){const c=g[0],raw=await cmd(c.q+(cf.one?'1':'')),x=parse(c,raw);x.raw=raw;res[c.id]=x;return[x]}
+ const raw=await cmd('22'+g.map(did).join('')+(cf.one?frames(g):'')),h=flat(raw);let i=h.indexOf('62'+did(g[0]));if(i>=0)i+=2;
+ return g.map(c=>{let x;if(i<0||h.substr(i,4)!=did(c)){x={err:'Sem resposta'};i=-1}else{const d=h.substr(i+4,c.len*2);i+=4+c.len*2;x=/^[0-9A-F]+$/.test(d)&&d.length==c.len*2?{v:c.f(...d.match(/../g).map(y=>parseInt(y,16)))}:{err:'Resposta incompleta'}}
+  x.raw=x.err?raw:did(c)+' (em grupo)';res[c.id]=x;return x})}
+function plan(l){const o=[];for(const m of[0,1]){const q=l.filter(c=>c.m==m);if(!(m?cf.gt:cf.grp)){o.push(...q.map(c=>[c]));continue}const a=q.filter(c=>c.q[0]=='2'||cf.f4.includes(c.id));for(let i=0;i<a.length;i+=3)o.push(a.slice(i,i+3));o.push(...q.filter(c=>!a.includes(c)).map(c=>[c]))}return o}
+const fm=(c,v)=>v.toFixed(c.d).replace('.',',');
+function draw(){$('ch').replaceChildren(...C.flatMap((c,ix)=>{const r=res[c.id],e=document.createElement('div');e.className='r'+(r&&r.err?' no':'');const a=document.createElement('div'),m=document.createElement('small'),b=document.createElement('b');a.textContent=c.n;m.textContent=c.q+(r&&r.raw?' → '+r.raw:'');a.append(m);b.textContent=!r?'–':r.err||fm(c,r.v)+' '+c.un;const x=document.createElement('input');x.type='checkbox';x.id='s-'+c.id;x.checked=sel.includes(c.id);x.disabled=run;x.setAttribute('aria-label','Gravar '+c.n);x.onchange=()=>{sel=x.checked?[...sel,c.id]:sel.filter(i=>i!=c.id);try{localStorage.setItem('obdSel5',JSON.stringify(sel))}catch(e){}};e.append(x,a,b);if(ix&&C[ix-1].g==c.g)return[e];const h=document.createElement('h3');h.textContent=c.g;return[h,e]}))}
+async function read(c){await mod(c.m);const raw=await cmd(c.q),r=parse(c,raw);r.raw=raw;res[c.id]=r;return r}
+
+async function connect(){
+ if(!navigator.bluetooth){st('Este navegador não acessa Bluetooth. Abra a página no Bluefy.');return}
+ try{st('Escolha o adaptador na lista…');
+  dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV});
+  dev.addEventListener('gattserverdisconnected',()=>{wr=null;run=scan=false;on(false);$('con').disabled=false;st('Adaptador desconectado. Toque em Conectar.');if(done){const d=done;done=null;d()}});
+  st('Conectando…');const g=await dev.gatt.connect();
+  log=[];hd=0;say('Teste OBD A3 | '+new Date().toLocaleString('pt-BR'));say('Adaptador: '+(dev.name||'sem nome'));
+  let ok=false;
+  for(const sv of await g.getPrimaryServices()){const cs=await sv.getCharacteristics();say('Serviço '+sv.uuid+': '+cs.map(c=>c.uuid.slice(4,8)+'['+['read','write','writeWithoutResponse','notify','indicate'].filter(k=>c.properties[k]).join(',')+']').join(' '));
+   const n=cs.find(c=>c.properties.notify||c.properties.indicate),w=cs.find(c=>c.properties.write||c.properties.writeWithoutResponse);
+   if(ok||!n||!w)continue;
+   n.addEventListener('characteristicvaluechanged',rx);await n.startNotifications();wr=w;
+   const id=await cmd('ATZ',4000);if(/ELM|OBD|\d\.\d/i.test(id)){ok=true;say('Identificação: '+id)}else{wr=null;n.removeEventListener('characteristicvaluechanged',rx)}}
+  if(!ok)throw Error('conectou, mas nenhum canal respondeu como ELM327. Copie o relatório.');
+  for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP6','ATAT1','ATSH7E0'])say(c+': '+await cmd(c));
+  if(cf.at2)await cmd('ATAT2');
+  const r=await cmd('0100',6000);say('0100: '+r);
+  if(!/4100/.test(r.replace(/\s/g,'')))throw Error('adaptador OK, mas a ECU não respondeu. Confira a ignição.');
+  st('Conectado a '+(dev.name||'adaptador')+' e à ECU');$('con').disabled=true;on(true);
+ }catch(e){if(dev&&dev.gatt.connected)dev.gatt.disconnect();wr=null;on(false);$('con').disabled=false;st('Falhou: '+e.message);say('ERRO: '+e.message)}}
+
+async function job(f){if(busy)return;busy=true;on(false);try{await f()}catch(e){st('Falhou: '+e.message);say('ERRO: '+e.message)}busy=false;if(wr)on(true)}
+const test=()=>job(async()=>{say('\n== CANAIS ==');let n=0;for(const c of C){st('Lendo '+c.n+'…');const r=await read(c);if(!r.err)n++;say(`${c.n} | ${c.q} | ${r.err||fm(c,r.v)+' '+c.un} | ${r.raw}`);draw()}
+ st(`${n} de ${C.length} canais responderam`)});
+const bench=async(l,ms)=>{const pl=plan(l);let ok=0,bad=0,n=0;const t=performance.now();while(performance.now()-t<ms&&wr&&bad<3){for(const x of await readG(pl[n++%pl.length]))x.err?bad++:ok++}
+ return{q:ok/((performance.now()-t)/1000),bad}};
+const speed=()=>job(async()=>{const l=['rpm','boost','alta'].map(i=>C.find(c=>c.id==i));cf={...CF0};await mod(0);await cmd('ATAT1');say('\n== OTIMIZAÇÃO (rotação, boost real, alta) ==');
+ const out=[],put=(n,b,ok)=>{const x=`${n}: ${b.q.toFixed(1)} valores/s, ${b.bad} falhas${ok==null?'':ok?' → usado':' → descartado'}`;out.push(x);say(x)};
+ for(const c of C.filter(c=>c.q[0]=='0')){const x=parse({...c,q:'22'+did(c)},await cmd('22'+did(c)));if(!x.err)cf.f4.push(c.id)}
+ say('Aceitos no formato Audi: '+(cf.f4.join(', ')||'nenhum'));
+ st('Medindo a base…');let best=await bench(l,5000);put('Base',best);
+ for(const [k,n] of [['nr','Envio sem confirmação'],['at2','Espera curta'],['one','Resposta única'],['grp','3 canais por pedido']]){st('Testando: '+n+'…');const old={...cf};cf={...cf,[k]:true};if(k=='at2')await cmd('ATAT2');
+  const b=await bench(l,5000),ok=b.bad==0&&b.q>best.q*1.03;put(n,b,ok);if(ok)best=b;else{cf=old;if(k=='at2')await cmd('ATAT1');await sleep(400);try{await cmd('0100')}catch(e){}}}
+ const T=C.filter(c=>c.m&&res[c.id]&&!res[c.id].err).slice(0,3);if(T.length==3){st('Testando o câmbio…');const a=await bench(T,4000);put('Câmbio, base',a);cf.gt=true;const b=await bench(T,4000),ok=!b.bad&&b.q>a.q*1.03;put('Câmbio, 3 por pedido',b,ok);if(!ok){cf.gt=false;await sleep(400)}}
+ const f=await bench(l,5000);put('Final',f);if(f.bad){cf={...CF0};await cmd('ATAT1');say('Final instável: voltei à base')}
+ try{localStorage.setItem('obdCf5',JSON.stringify(cf))}catch(e){}
+ $('vel').replaceChildren(...out.map(x=>{const p=document.createElement('p');p.textContent=x.replace(/(\d)\.(\d)/g,'$1,$2');return p}));draw();st('Otimização concluída e salva. Copie o relatório.')});
+
+/* varredura: só pedidos de leitura (22). A faixa F1xx, que traz chassi e números de série, fica de fora */
+const RG=[[[0x2000,0x20FF],[0x1000,0x14FF],[0x3900,0x3AFF],[0x4300,0x43FF],[0xF400,0xF4FF]],[[0x2000,0x22FF],[0x1000,0x10FF],[0x3800,0x38FF],[0x0200,0x02FF],[0xF400,0xF4FF]]];
+let scan=false;
+async function sweep(u){if(scan){scan=false;return}if(busy)return;busy=scan=true;on(false);const b=$('v'+u),name=u?'câmbio':'motor',lab=b.textContent;b.disabled=false;b.textContent='Parar varredura';
+ let w;try{w=await navigator.wakeLock.request('screen')}catch(e){}
+ const all=RG[u].flatMap(([a,z])=>Array.from({length:z-a+1},(_,i)=>a+i)),hit=[],t0=performance.now();let n=0,mute=0,msg='';
+ try{say('\n== VARREDURA '+name.toUpperCase()+' | '+new Date().toLocaleTimeString('pt-BR')+' ==');for(const c of C.filter(c=>['rpm','agua','alta'].includes(c.id))){const x=await read(c);say('Início '+c.n+': '+(x.err||fm(c,x.v)+' '+c.un))}
+  await mod(u);
+  for(const d of all){if(!scan||!wr)break;const h=d.toString(16).toUpperCase().padStart(4,'0'),raw=await cmd('22'+h),f=flat(raw),i=f.indexOf('62'+h);n++;
+   if(i>=0){hit.push(h+':'+f.slice(i+6,i+38));mute=0}else if(/7F22/.test(f))mute=0;else if(++mute>=25){msg='O módulo parou de responder. ';break}
+   if(n%5==0){const e=(performance.now()-t0)/1000,r=Math.round(e/n*(all.length-n));st(`Varrendo ${name}: ${Math.round(n/all.length*100)}% · ${hit.length} canais · faltam ${Math.floor(r/60)} min ${r%60} s`)}}
+ }catch(e){msg='Erro: '+e.message+'. '}
+ if(wr)try{await mod(0)}catch(e){}
+ if(wr)try{for(const c of C.filter(c=>['rpm','agua','alta'].includes(c.id))){const x=await read(c);say('Fim '+c.n+': '+(x.err||fm(c,x.v)+' '+c.un))}}catch(e){}
+ say(`${msg}${n} de ${all.length} endereços, ${hit.length} responderam`);for(let i=0;i<hit.length;i+=4)say(hit.slice(i,i+4).join(' '));
+ scan=busy=false;try{w&&w.release()}catch(e){}b.textContent=lab;if(wr)on(true);draw();st(`${msg}Varredura do ${name}: ${hit.length} canais em ${n} endereços. Copie o relatório.`)}
+
+/* gravação: blocos no armazenamento local a cada 3 s, para não perder tudo se o navegador fechar */
+const LS=localStorage,keys=()=>Object.keys(LS).filter(k=>/^obdRec:\d+$/.test(k)).sort().reverse();
+function load(k){try{const h=JSON.parse(LS.getItem(k)),rows=[];for(let i=0;i<h.n;i++)rows.push(...JSON.parse(LS.getItem(k+':'+i)||'[]'));return{h,rows}}catch(e){return null}}
+function csv({h,rows}){const q=v=>v==null?'':String(v).replace('.',','),cs=h.ch.map(i=>C.find(c=>c.id==i)||{n:i,un:''});
+ return '\ufeff'+[cs.map(c=>`Tempo ${c.n} (s);${c.n} (${c.un})`).join(';'),...rows.map(r=>r.map(q).join(';'))].join('\r\n')}
+const fname=h=>{const d=new Date(h.t),z=n=>String(n).padStart(2,'0');return`A3_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}m${z(d.getSeconds())}.csv`};
+function del(k){for(const x of Object.keys(LS))if(x==k||x.startsWith(k+':'))LS.removeItem(x)}
+function list(){const ks=keys();if(!ks.length){$('gr').innerHTML='<p>Nenhuma gravação ainda.</p>';return}
+ $('gr').replaceChildren(...ks.map(k=>{const e=document.createElement('div');e.className='g';const h=JSON.parse(LS.getItem(k)),t=document.createElement('span'),d=document.createElement('div');
+  t.textContent=`${new Date(h.t).toLocaleString('pt-BR')} · ${h.s||0} s · ${h.ch.length} canais · ${h.rows||0} linhas`;
+  const B=(n,f)=>{const b=document.createElement('button');b.textContent=n;b.disabled=run;b.onclick=f;d.append(b);return b};
+  B('Exportar',()=>exp(k));B('Copiar',()=>copy(csv(load(k)),'CSV copiado'));let arm=false;const x=B('Apagar',()=>{if(!arm){arm=true;x.textContent='Confirmar';setTimeout(()=>{arm=false;x.textContent='Apagar'},4000);return}del(k);list()});
+  e.append(t,d);return e}))}
+async function exp(k){const r=load(k);if(!r){st('Não consegui abrir essa gravação.');return}const f=new File([csv(r)],fname(r.h),{type:'text/csv'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st('Exportado');return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);st('Arquivo gerado. Se nada aparecer, use Copiar.')}
+async function live(){if(run){run=false;return}
+ if(busy)return;const l=C.filter(c=>sel.includes(c.id)&&!(res[c.id]&&/Recusado/.test(res[c.id].err||'')));if(!l.length){st('Marque ao menos um canal que responda.');return}
+ const pl=plan(l);
+ busy=run=true;on(false);list();draw();$('live').disabled=false;$('live').textContent='Parar e salvar';let w;try{w=await navigator.wakeLock.request('screen')}catch(e){}
+ const k='obdRec:'+Date.now(),h={t:Date.now(),ch:l.map(c=>c.id),n:0,s:0,rows:0},t0=performance.now();let part=[],last=t0,full='';
+ const flush=()=>{h.s=Math.round((performance.now()-t0)/1000);if(part.length){try{LS.setItem(k+':'+h.n,JSON.stringify(part));h.n++;h.rows+=part.length;part=[];LS.setItem(k,JSON.stringify(h))}catch(e){full='Memória cheia: exporte e apague gravações antigas.';run=false}}last=performance.now()};
+ let err='';
+ try{while(run&&wr){const row=Array(l.length*2).fill(null);let got=false;for(const g of pl){if(!run||!wr)break;const x=await readG(g),t=(performance.now()-t0)/1000;if(!wr)break;g.forEach((c,i)=>{const k=l.indexOf(c)*2;row[k]=+t.toFixed(3);row[k+1]=x[i].err?null:+x[i].v.toFixed(3)});got=true;draw()}
+   if(got)part.push(row)
+   if(performance.now()-last>3000)flush();st(`Gravando ${Math.round((performance.now()-t0)/1000)} s · ${h.rows+part.length} linhas`)}}catch(e){err=e.message}
+ flush();run=busy=false;try{w&&w.release()}catch(e){}$('live').textContent='4. Gravar dados';if(wr)on(true);draw();list();
+ st(full||(wr?`Gravação salva: ${h.rows} linhas em ${h.s} s`:`Conexão caiu. Salvei ${h.rows} linhas.`)+(err&&wr?' ('+err+')':''))}
+async function copy(x,ok){try{await navigator.clipboard.writeText(x);st(ok)}catch(e){$('rep').value=x;$('rep').focus();$('rep').setSelectionRange(0,x.length);st('Selecione o texto no campo Relatório e copie.')}}
+$('con').onclick=async()=>{$('con').disabled=true;await connect();if(!wr)$('con').disabled=false};
+$('t1').onclick=test;$('t2').onclick=speed;$('live').onclick=live;$('v0').onclick=()=>sweep(0);$('v1').onclick=()=>sweep(1);
+$('cp').onclick=()=>copy(log.join('\n'),'Relatório copiado');
+list();draw();
+}</script></body></html>
