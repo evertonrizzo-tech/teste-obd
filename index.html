@@ -15,11 +15,11 @@ html,body{height:100%;overflow:hidden}
 #sw{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
 #sw>section{flex:0 0 100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 16px 24px}
 #pn{display:flex;flex-direction:column;padding:0 12px 10px!important}
-#ti{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
-.ti{background:#23272a;border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;container-type:inline-size}
-.ti select{font:inherit;font-size:16px;color:#c9d0d4;background:transparent;border:0;width:100%;min-height:30px;padding:0;text-overflow:ellipsis}.ti select:disabled{opacity:1}
-.ti b{font-size:min(clamp(30px,6.2vh,64px),calc(100cqw / var(--e,4)));line-height:1.05;white-space:nowrap}.ti b.e{font-size:16px;white-space:normal;color:#ff8a98}.ti i{font-style:normal;font-size:.42em;font-weight:500;color:#adb5ba}.ti small{color:#adb5ba;font-size:min(14px,7.6cqw);white-space:nowrap}
-@media(orientation:landscape){#hd{flex-direction:row;padding:2px 0 6px}#lg{width:112px;stroke-width:17}#st{flex:1;align-self:center}#cx{padding-bottom:6px}#tabs button{min-height:40px}#ti{grid-template-columns:repeat(4,1fr)}.ti b{font-size:min(clamp(26px,11vh,72px),calc(100cqw / var(--e,4)))}#pb button{min-height:40px}}
+#ti{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:6px}
+.tx{color:#adb5ba;padding:12px}.ti{background:#23272a;border-radius:12px;padding:3px 10px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;container-type:size}
+.ti select{font:inherit;font-size:16px;color:#c9d0d4;background:transparent;border:0;width:100%;height:min(30px,32cqh);flex:none;padding:0;text-overflow:ellipsis}.ti select:disabled{opacity:1}
+.ti b{font-size:min(96px,44cqh,calc(100cqw / var(--e,4)));line-height:1.05;white-space:nowrap}.ti b.e{font-size:16px;white-space:normal;color:#ff8a98}.ti i{font-style:normal;font-size:.42em;font-weight:500;color:#adb5ba}.ti small{line-height:1.25;color:#adb5ba;font-size:min(14px,7.6cqw,17cqh);white-space:nowrap}
+@media(orientation:landscape){#hd{flex-direction:row;padding:2px 0 6px}#lg{width:112px;stroke-width:17}#st{flex:1;align-self:center}#cx{padding-bottom:6px}#tabs button{min-height:40px}#pb button{min-height:40px}}
 .md{border-top:1px solid #3a4044;padding:10px 0}.md h3{margin:0 0 4px}.dc{background:#23272a;border-radius:10px;padding:10px 12px;margin:6px 0}.dc b{font-size:18px}.dc span{display:block;color:#adb5ba}.dc .at{color:#ff8a98}
 body{margin:0;display:flex;flex-direction:column;background:#0b0b0d;color:#f6f7f7;font:16px/1.45 -apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 summary{min-height:44px;display:flex;align-items:center;color:#adb5ba}h3{font-size:16px;margin:18px 0 4px}h1{font-size:26px;line-height:1.1;margin:0 0 4px}h2{font-size:19px;margin:24px 0 8px}
@@ -36,12 +36,12 @@ textarea{width:100%;height:180px;background:#0f1112;color:#d9dfe2;border:1px sol
 <div id="top"><div id="hd"><svg id="lg" role="img" aria-label="Voker Performance" viewBox="6 4 1553 534" fill="none" stroke="#F4F4F2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19L152 347L287 19M740 19V341M943 19L740 190M843 108L979 341M1258 20H1041V338H1264M1041 122H1222M1041 227H1222M1335 341V212H1452A96 96 0 0 0 1452 20H1333L1528 341"/><circle cx="502" cy="180" r="163"/><path d="M502 180L596 86" stroke="#E63946" stroke-width="12"/><circle cx="502" cy="180" r="12" fill="#E63946" stroke="none"/><g stroke="#F4F4F2"><path transform="translate(17.0 440)" d="M0 84V0H27A23 23 0 0 1 27 46H0"/><path transform="translate(154.9 440)" d="M46 0H0V84H46M0 42H40"/><path transform="translate(288.8 440)" d="M0 84V48H29A24 24 0 0 0 29 0H0L50 84"/><path transform="translate(430.7 440)" d="M44 0H0V84M0 42H38"/><path transform="translate(562.6 440)" d="M84 42A42 42 0 1 1 0 42A42 42 0 1 1 84 42"/><path transform="translate(734.5 440)" d="M0 84V48H29A24 24 0 0 0 29 0H0L50 84"/><path transform="translate(876.4 440)" d="M0 84V0L39 58L78 0V84"/><path transform="translate(1042.3 440)" d="M0 84L34 0L68 84"/><path transform="translate(1198.2 440)" d="M0 84V0L60 84V0"/><path transform="translate(1346.1 440)" d="M68 13A42 42 0 1 0 68 71"/><path transform="translate(1502.0 440)" d="M46 0H0V84H46M0 42H40"/></g></svg><div id="st" role="status">Desconectado</div></div><div id="cx"><button id="con">Só conectar</button><button id="con2">Conectar e abrir painel</button></div><nav id="tabs"><button data-g="0" aria-pressed="true">Dados</button><button data-g="1" aria-pressed="false">Painel</button><button data-g="2" aria-pressed="false">DTCs</button></nav></div>
 <div id="sw">
 <section><h1>Voker Performance</h1>
-<p>Audi A3 2017 · Versão 6.2. Só altera o carro se você mandar apagar códigos. O painel mede sozinho; só guarda dados se você tocar em Gravar.</p>
+<p>Audi A3 2017 · Versão 6.3. Só altera o carro se você mandar apagar códigos. O painel mede sozinho; só guarda dados se você tocar em Gravar.</p>
 <button id="t1" disabled>Testar os canais</button>
 <button id="t2" disabled>Otimizar velocidade (40 s)</button>
 <button id="live" disabled>Gravar dados</button>
 <details><summary>Varredura (só se faltar algum canal)</summary><button id="v0" disabled>Varredura do motor</button><button id="v1" disabled>Varredura do câmbio</button></details>
-<h2>Canais</h2><p>Marque só o que quer gravar. Menos canais, leitura mais rápida.</p><div id="ch"></div>
+<h2>Canais <span id="nc"></span></h2><p>O que você marcar aqui aparece no Painel e entra na gravação. Menos canais, leitura mais rápida.</p><div id="ch"></div>
 <h2>Velocidade</h2><div id="vel"><p>Ainda não medida.</p></div>
 <h2>Gravações</h2><p>Ficam salvas neste iPhone até você apagar. Exporte as importantes.</p><div id="gr"></div>
 <h2>Relatório</h2>
@@ -65,29 +65,29 @@ let B0=.91,gg='';const C=['Motor',
 ['bor','Borboleta','0111',a=>a*100/255,'%',1],
 ['mar','Marcha (ECU)','22210F',(a,b)=>u(a,b),'',0],
 ['tq','Torque (ECU)','22437C',(a,b)=>s(a,b)*.1,'Nm',1],
-['tqsp','Torque solicitado','224380',(a,b)=>s(a,b)*.1,'Nm',1],
+['tqsp','Torque set','224380',(a,b)=>s(a,b)*.1,'Nm',1],
 ['agua','Água','0105',a=>a-40,'°C',0],
 ['oleo','Óleo do motor','22202F',(a,b)=>(u(a,b)-2731.4)/10,'°C',1],
 ['iat','Ar de admissão','010F',a=>a-40,'°C',0],
+['bat','Bateria','0142',(a,b)=>u(a,b)/1000,'V',2],
 ['flap','Flap do coletor','22295C',a=>a,'',0],
 'Turbo',
-['bst','Boost (relativo)','22202A',(a,b)=>u(a,b)*.001-B0,'bar',2],
-['boost','Boost real','22202A',(a,b)=>u(a,b)*.001,'bar abs',3],
-['boostsp','Boost solicitado','222029',(a,b)=>u(a,b)*.001,'bar abs',3],
+['bst','Boost real','22202A',(a,b)=>u(a,b)*.001-B0,'bar',2],
+['bstsp','Boost set','222029',(a,b)=>u(a,b)*.001-B0,'bar',2],
 ['map','Pressão no coletor','2239C0',(a,b)=>u(a,b)*.001,'bar abs',3],
 ['baro','Barométrica','0133',a=>a/100,'bar abs',2],
 ['wg','Wastegate real','2239A2',(a,b)=>u(a,b)*.01,'%',1],
-['wgsp','Wastegate solicitada','2239A3',(a,b)=>u(a,b)*.01,'%',1],
+['wgsp','Wastegate set','2239A3',(a,b)=>u(a,b)*.01,'%',1],
 ['turbo','Rotação do turbo','221040',(a,b)=>u(a,b)/163.84,'mil rpm',1],
 'Combustível',
 ['baixa','Baixa real','222025',(a,b)=>u(a,b)*.001,'bar',2],
-['baixasp','Baixa solicitada','222932',(a,b)=>u(a,b)*.001,'bar',2],
+['baixasp','Baixa set','222932',(a,b)=>u(a,b)*.001,'bar',2],
 ['bomba','Bomba de baixa','222028',(a,b)=>u(a,b)*.01,'%',1],
 ['alta','Alta real','222027',(a,b)=>u(a,b)*.1,'bar',1],
-['altasp','Alta solicitada','22293B',(a,b)=>u(a,b)*.1,'bar',1],
+['altasp','Alta set','22293B',(a,b)=>u(a,b)*.1,'bar',1],
 ['alta2','Alta (PID OBD)','22F423',(a,b)=>u(a,b)*.1,'bar',1],
 ['lam','Lambda real','2210C0',(a,b)=>u(a,b)/1024,'λ',3],
-['lamsp','Lambda solicitada','221456',(a,b)=>u(a,b)/1024,'λ',3],
+['lamsp','Lambda set','221456',(a,b)=>u(a,b)/1024,'λ',3],
 ['stft','Correção curta','0106',a=>a/1.28-100,'%',1],
 ['ltft','Correção longa','0107',a=>a/1.28-100,'%',1],
 'Ignição',
@@ -112,8 +112,13 @@ let B0=.91,gg='';const C=['Motor',
 const L=n=>`0000${n}-0000-1000-8000-00805f9b34fb`;
 const SV=['fff0','ffe0','18f0','ffe5','fee7','ff00','ae30','abf0'].map(L).concat(['e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','6e400001-b5a3-f393-e0a9-e50e24dcca9e','0000fee0-0000-1000-8000-00805f9b34fb']);
 const sleep=t=>new Promise(r=>setTimeout(r,t));
-let sel;try{sel=JSON.parse(localStorage.getItem('obdSel5'))}catch(e){}
-if(!Array.isArray(sel))sel=['rpm','boost','boostsp','baixa','baixasp','bomba','alta','lam','mis'];
+const MX=10,PR=[['bst','bstsp'],['alta','altasp'],['baixa','baixasp'],['lam','lamsp'],['wg','wgsp'],['tq','tqsp']];
+let sel;try{sel=JSON.parse(localStorage.getItem('obdSel6'))}catch(e){}
+if(!Array.isArray(sel))sel=['bst','bstsp','alta','altasp','baixa','baixasp','rpm','lam','iat','bat'];
+sel=[...new Set(sel)].filter(i=>C.some(c=>c.id==i)).slice(0,MX);
+const keep=()=>{try{localStorage.setItem('obdSel6',JSON.stringify(sel))}catch(e){}};
+// real à esquerda e set à direita quando os dois estão marcados
+function units(l){const o=[],ok=new Set();for(const i of l){if(ok.has(i))continue;const p=PR.find(p=>p.includes(i)&&p.every(x=>l.includes(x)));const g=p||[i];g.forEach(x=>ok.add(x));o.push(g)}return o}
 let wr,buf='',done=null,dev,busy=false,run=false,log=[],res={};
 const cn=v=>{document.body.classList.toggle('on',v);$('con').disabled=$('con2').disabled=v};
 const st=t=>{$('st').textContent=t};
@@ -122,7 +127,7 @@ const on=v=>['t1','t2','live','v0','v1','p2','d1'].forEach(i=>$(i).disabled=!v);
 
 function rx(e){const v=e.target.value;buf+=new TextDecoder().decode(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));if(buf.includes('>')&&done){const d=done;done=null;d()}}
 // trava: só comandos AT de configuração e pedidos de leitura (01 e 22) saem daqui
-const OK=/^(AT(Z|I|DPN|E0|L0|S0|H0|SP6|AT[12]|SH7(E[01]|1[0-5]|0[AE]|46|73)|CRA7[0-9A-F]{2}|FCSH7[0-9A-F]{2}|FCSD300000|FCSM1|STFF)|1902(2D|FF)|01[0-9A-F]{2}[1-9]?|22([0-9A-F]{4}){1,3}[1-9]?)$/;
+const OK=/^(AT(Z|I|DPN|E0|L0|S0|H0|SP6|AT[12]|SH7(E[01]|1[0-5]|0[AE]|46|73)|CRA7[0-9A-F]{2}|FCSH7[0-9A-F]{2}|FCSD300000|FCSM1|STFF)|1902(2D|FF)|01[0-9A-F]{2}[1-9]?|ATRV|22([0-9A-F]{4}){1,3}[1-9]?)$/;
 // ajustes de velocidade, aceitos só se medidos sem falha neste adaptador
 const CF0={nr:false,one:false,at2:false,grp:false,gt:false,f4:[]};let cf={...CF0};
 try{const o=JSON.parse(localStorage.getItem('obdCf5'));if(o&&Array.isArray(o.f4))cf={...CF0,...o}}catch(e){}
@@ -145,27 +150,35 @@ function parse(c,raw){const h=raw.replace(/\s/g,'').toUpperCase(),k=(c.q[0]=='0'
 function flat(raw){const t=raw.toUpperCase(),m=t.match(/([0-9A-F]{3})\s+0:/);if(!m)return t.replace(/\s/g,'');
  return t.slice(m.index+3).trim().split(/\s*[0-9A-F]:\s*/).join('').replace(/\s/g,'').slice(0,parseInt(m[1],16)*2)}
 let hd=0,lib=false;const mod=async m=>{if(hd!=m){await cmd(m?'ATSH7E1':'ATSH7E0');hd=m}};
-/* painel: até 8 canais */
-const DP=['bst','rpm','baixa','bomba','alta','lam','iat','tol'];let md=-1,nx=null,hold=0,pg=0,mm={},ew=[],pan;try{pan=JSON.parse(localStorage.getItem('obdPan'))}catch(e){}
-if(!Array.isArray(pan)||pan.length!=8)pan=DP;pan=pan.map(i=>C.some(c=>c.id==i)?i:'');
-function tiles(){$('ti').replaceChildren(...pan.map((id,k)=>{const e=document.createElement('div');e.className='ti';const z=document.createElement('select');z.id='q'+k;z.disabled=run&&md!=1;z.setAttribute('aria-label','Canal do quadro '+(k+1));z.append(new Option('Escolher canal',''));
-  let g,o;for(const c of C){if(c.g!=g){g=c.g;o=document.createElement('optgroup');o.label=g;z.append(o)}o.append(new Option(c.n,c.id))}z.value=id;
-  z.onchange=()=>{pan[k]=z.value;try{localStorage.setItem('obdPan',JSON.stringify(pan))}catch(e){}ew[k]=0;if(run&&md==1){nx=1;run=false}vals();auto()};e.append(z,document.createElement('b'),document.createElement('small'));return e}));vals()}
-function vals(){pan.forEach((id,k)=>{const e=$('ti').children[k];if(!e)return;const b=e.children[1],m=e.children[2],c=C.find(c=>c.id==id),r=c&&res[id];b.className=r&&r.err?'e':'';
-  if(!c||!r){b.textContent=c?'–':'';m.textContent='';return}if(r.err){b.textContent=r.err;m.textContent='';return}
-  const T=fm(c,r.v),w=T.length*.62+c.un.length*.29+.3;if(!run||!(ew[k]>=w))ew[k]=w;b.style.setProperty('--e',ew[k].toFixed(2));const i=document.createElement('i');i.textContent=' '+c.un;b.replaceChildren(fm(c,r.v),i);m.textContent=mm[id]?`mín ${fm(c,mm[id][0])} · máx ${fm(c,mm[id][1])}`:''})}
+/* painel: até 10 canais, pares real/set sempre na mesma linha */
+let md=-1,nx=null,hold=0,pg=0,mm={},ew={},lay='';
+function place(cols){const q=units(sel),o=[];while(q.length){const f=cols-o.length%cols;let k=q.findIndex(g=>g.length<=f);if(k<0){o.push('');continue}o.push(...q.splice(k,1)[0])}return o}
+function grid(){if(innerWidth<=innerHeight)return[2,place(2)];for(let c=Math.max(2,Math.ceil(sel.length/2));;c++){const o=place(c);if(o.length<=2*c&&!o.includes('')||c>=6)return[c,o]}}
+function tiles(){const[cols,o]=grid();lay=cols+o.join();$('ti').style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ $('ti').replaceChildren(...(o.length?o:['']).map((id,k)=>{const e=document.createElement('div');if(!id){e.className='tx';if(!o.length)e.textContent='Marque canais na aba Dados.';return e}
+   e.className='ti';e.dataset.id=id;const z=document.createElement('select');z.id='q'+k;z.autocomplete='off';z.disabled=run&&md!=1;z.setAttribute('aria-label','Canal do quadro '+(k+1));z.append(new Option('Tirar do painel',''));
+   let g,p;for(const c of C){if(c.g!=g){g=c.g;p=document.createElement('optgroup');p.label=g;z.append(p)}const x=new Option(c.n,c.id);x.disabled=c.id!=id&&sel.includes(c.id);p.append(x)}z.value=id;
+   z.onchange=()=>{sel=z.value?sel.map(i=>i==id?z.value:i):sel.filter(i=>i!=id);keep();if(run&&md==1){nx=1;run=false}tiles();auto()};e.append(z,document.createElement('b'),document.createElement('small'));return e}));vals()}
+function vals(){for(const e of document.querySelectorAll('.ti')){const id=e.dataset.id,b=e.children[1],m=e.children[2],c=C.find(c=>c.id==id),r=res[id];b.className=r&&r.err?'e':'';
+  if(!r){b.textContent='–';m.textContent='';continue}if(r.err){b.textContent=r.err;m.textContent='';continue}
+  const T=fm(c,r.v),w=T.length*.62+c.un.length*.29+.3;if(!(ew[id]>=w))ew[id]=w;b.style.setProperty('--e',ew[id].toFixed(2));const i=document.createElement('i');i.textContent=' '+c.un;b.replaceChildren(T,i);m.textContent=mm[id]?`mín ${fm(c,mm[id][0])} · máx ${fm(c,mm[id][1])}`:''}}
 const did=c=>c.q[0]=='2'?c.q.slice(2):'F4'+c.q.slice(2);
 const frames=g=>{const n=1+g.reduce((a,c)=>a+2+c.len,0);return n<=7?1:1+Math.ceil((n-6)/7)};
+let rv=false;async function bat(c){if(!rv){await mod(0);const raw=await cmd(c.q),x=parse(c,raw);x.raw=raw;if(!x.err)return x;rv=true}const raw=await cmd('ATRV'),m=raw.match(/(\d+\.\d+)/);return m?{v:+m[1],raw:raw+' (medida no adaptador)'}:{err:'Sem resposta',raw}}
 async function readG(g){ // um pedido com até 3 canais
+ if(g.length==1&&g[0].id=='bat'){const x=await bat(g[0]);res.bat=x;return[x]}
  await mod(g[0].m);
  if(g.length==1){const c=g[0],raw=await cmd(c.q+(cf.one?'1':'')),x=parse(c,raw);x.raw=raw;res[c.id]=x;return[x]}
  const raw=await cmd('22'+g.map(did).join('')+(cf.one?frames(g):'')),h=flat(raw);let i=h.indexOf('62'+did(g[0]));if(i>=0)i+=2;
  return g.map(c=>{let x;if(i<0||h.substr(i,4)!=did(c)){x={err:'Sem resposta'};i=-1}else{const d=h.substr(i+4,c.len*2);i+=4+c.len*2;x=/^[0-9A-F]+$/.test(d)&&d.length==c.len*2?{v:c.f(...d.match(/../g).map(y=>parseInt(y,16)))}:{err:'Resposta incompleta'}}
   x.raw=x.err?raw:did(c)+' (em grupo)';res[c.id]=x;return x})}
-function plan(l){const o=[];for(const m of[0,1]){const q=l.filter(c=>c.m==m);if(!(m?cf.gt:cf.grp)){o.push(...q.map(c=>[c]));continue}const a=q.filter(c=>c.q[0]=='2'||cf.f4.includes(c.id));for(let i=0;i<a.length;i+=3)o.push(a.slice(i,i+3));o.push(...q.filter(c=>!a.includes(c)).map(c=>[c]))}return o}
+function pack(a){const by=i=>a.find(c=>c.id==i),U=units(a.map(c=>c.id)),b=U.filter(g=>g.length==2).map(g=>g.map(by));for(const g of U.filter(g=>g.length==1)){const t=b.find(x=>x.length<3);t?t.push(by(g[0])):b.push([by(g[0])])}
+ if(b.length<=Math.ceil(a.length/3))return b;const f=U.flat().map(by),o=[];for(let i=0;i<f.length;i+=3)o.push(f.slice(i,i+3));return o}
+function plan(l){const o=[];for(const m of[0,1]){const q=l.filter(c=>c.m==m);if(!(m?cf.gt:cf.grp)){o.push(...q.map(c=>[c]));continue}const a=q.filter(c=>c.q[0]=='2'||cf.f4.includes(c.id));o.push(...pack(a));o.push(...q.filter(c=>!a.includes(c)).map(c=>[c]))}return o}
+const cnt=()=>{$('nc').textContent=`(${sel.length} de ${MX})`};
 const fm=(c,v)=>v.toFixed(c.d).replace('.',',');
-function draw(){if(pg==1)return vals();if(pg==2&&run)return;$('ch').replaceChildren(...C.flatMap((c,ix)=>{const r=res[c.id],e=document.createElement('div');e.className='r'+(r&&r.err?' no':'');const a=document.createElement('div'),m=document.createElement('small'),b=document.createElement('b');a.textContent=c.n;m.textContent=c.q+(r&&r.raw?' → '+r.raw:'');a.append(m);b.textContent=!r?'–':r.err||fm(c,r.v)+' '+c.un;const x=document.createElement('input');x.type='checkbox';x.id='s-'+c.id;x.checked=sel.includes(c.id);x.disabled=run;x.setAttribute('aria-label','Gravar '+c.n);x.onchange=()=>{sel=x.checked?[...sel,c.id]:sel.filter(i=>i!=c.id);try{localStorage.setItem('obdSel5',JSON.stringify(sel))}catch(e){}};e.append(x,a,b);if(ix&&C[ix-1].g==c.g)return[e];const h=document.createElement('h3');h.textContent=c.g;return[h,e]}))}
-async function read(c){await mod(c.m);const raw=await cmd(c.q),r=parse(c,raw);r.raw=raw;res[c.id]=r;return r}
+function draw(){if(pg==1)return vals();if(pg==2&&run)return;$('ch').replaceChildren(...C.flatMap((c,ix)=>{const r=res[c.id],e=document.createElement('div');e.className='r'+(r&&r.err?' no':'');const a=document.createElement('div'),m=document.createElement('small'),b=document.createElement('b');a.textContent=c.n;m.textContent=c.q+(r&&r.raw?' → '+r.raw:'');a.append(m);b.textContent=!r?'–':r.err||fm(c,r.v)+' '+c.un;const x=document.createElement('input');x.type='checkbox';x.autocomplete='off';x.id='s-'+c.id;x.checked=sel.includes(c.id);x.disabled=run;x.setAttribute('aria-label','Mostrar e gravar '+c.n);x.onchange=()=>{if(x.checked&&sel.length>=MX){x.checked=false;st(`O painel já tem ${MX} canais. Desmarque um antes.`);return}sel=x.checked?[...sel,c.id]:sel.filter(i=>i!=c.id);keep();cnt();tiles()};e.append(x,a,b);if(ix&&C[ix-1].g==c.g)return[e];const h=document.createElement('h3');h.textContent=c.g;return[h,e]}))}
+async function read(c){if(c.id=='bat')return res.bat=await bat(c);await mod(c.m);const raw=await cmd(c.q),r=parse(c,raw);r.raw=raw;res[c.id]=r;return r}
 
 async function setup(v){for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP6','ATAT1','ATSH7E0']){const x=await cmd(c);if(v)say(c+': '+x)}hd=0;if(cf.at2)await cmd('ATAT2')}
 async function connect(){
@@ -174,7 +187,7 @@ async function connect(){
   dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV});
   dev.addEventListener('gattserverdisconnected',()=>{wr=null;run=scan=false;on(false);cn(false);st('Adaptador desconectado. Conecte de novo.');if(done){const d=done;done=null;d()}});
   st('Conectando…');const g=await dev.gatt.connect();
-  log=[];hd=0;say('Voker Performance v6.2 | '+new Date().toLocaleString('pt-BR'));say('Adaptador: '+(dev.name||'sem nome'));
+  log=[];hd=0;rv=false;say('Voker Performance v6.3 | '+new Date().toLocaleString('pt-BR'));say('Adaptador: '+(dev.name||'sem nome'));
   let ok=false;
   for(const sv of await g.getPrimaryServices()){const cs=await sv.getCharacteristics();say('Serviço '+sv.uuid+': '+cs.map(c=>c.uuid.slice(4,8)+'['+['read','write','writeWithoutResponse','notify','indicate'].filter(k=>c.properties[k]).join(',')+']').join(' '));
    const n=cs.find(c=>c.properties.notify||c.properties.indicate),w=cs.find(c=>c.properties.write||c.properties.writeWithoutResponse);
@@ -185,7 +198,7 @@ async function connect(){
   await setup(true);
   const r=await cmd('0100',6000);say('0100: '+r);{const x=await read(C.find(c=>c.id=='baro'));if(!x.err&&x.v>.5&&x.v<1.1)B0=x.v}
   if(!/4100/.test(r.replace(/\s/g,'')))throw Error('adaptador OK, mas a ECU não respondeu. Confira a ignição.');
-  st('Conectado: '+(dev.name||'adaptador'));mm={};cn(true);on(true);
+  st('Conectado: '+(dev.name||'adaptador'));mm={};ew={};cn(true);on(true);
  }catch(e){if(dev&&dev.gatt.connected)dev.gatt.disconnect();wr=null;on(false);cn(false);st('Falhou: '+e.message);say('ERRO: '+e.message)}}
 
 async function job(f){if(busy)return;busy=true;on(false);try{await f()}catch(e){st('Falhou: '+e.message);say('ERRO: '+e.message)}busy=false;if(wr)on(true);auto()}
@@ -193,7 +206,7 @@ const test=()=>job(async()=>{say('\n== CANAIS ==');let n=0;for(const c of C){st(
  st(`${n} de ${C.length} canais responderam`)});
 const bench=async(l,ms)=>{const pl=plan(l);let ok=0,bad=0,n=0;const t=performance.now();while(performance.now()-t<ms&&wr&&bad<3){for(const x of await readG(pl[n++%pl.length]))x.err?bad++:ok++}
  return{q:ok/((performance.now()-t)/1000),bad}};
-const speed=()=>job(async()=>{const l=['rpm','boost','alta'].map(i=>C.find(c=>c.id==i));cf={...CF0};await mod(0);await cmd('ATAT1');say('\n== OTIMIZAÇÃO (rotação, boost real, alta) ==');
+const speed=()=>job(async()=>{const l=['rpm','bst','alta'].map(i=>C.find(c=>c.id==i));cf={...CF0};await mod(0);await cmd('ATAT1');say('\n== OTIMIZAÇÃO (rotação, boost real, alta) ==');
  const out=[],put=(n,b,ok)=>{const x=`${n}: ${b.q.toFixed(1)} valores/s, ${b.bad} falhas${ok==null?'':ok?' → usado':' → descartado'}`;out.push(x);say(x)};
  for(const c of C.filter(c=>c.q[0]=='0')){const x=parse({...c,q:'22'+did(c)},await cmd('22'+did(c)));if(!x.err)cf.f4.push(c.id)}
  say('Aceitos no formato Audi: '+(cf.f4.join(', ')||'nenhum'));
@@ -260,7 +273,7 @@ function two(t,t2,f){const b=document.createElement('button');b.textContent=t;b.
 
 const LS=localStorage,keys=()=>Object.keys(LS).filter(k=>/^obdRec:\d+$/.test(k)).sort().reverse();
 function load(k){try{const h=JSON.parse(LS.getItem(k)),rows=[];for(let i=0;i<h.n;i++)rows.push(...JSON.parse(LS.getItem(k+':'+i)||'[]'));return{h,rows}}catch(e){return null}}
-function csv({h,rows}){const q=v=>v==null?'':String(v).replace('.',','),cs=h.ch.map(i=>C.find(c=>c.id==i)||{n:i,un:''});
+function csv({h,rows}){const q=v=>v==null?'':String(v).replace('.',','),cs=h.ch.map(i=>C.find(c=>c.id==i)||{boost:{n:'Boost real',un:'bar abs'},boostsp:{n:'Boost solicitado',un:'bar abs'}}[i]||{n:i,un:''});
  return '\ufeff'+[cs.map(c=>`Tempo ${c.n} (s);${c.n} (${c.un})`).join(';'),...rows.map(r=>r.map(q).join(';'))].join('\r\n')}
 const fname=h=>{const d=new Date(h.t),z=n=>String(n).padStart(2,'0');return`A3_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}m${z(d.getSeconds())}.csv`};
 function del(k){for(const x of Object.keys(LS))if(x==k||x.startsWith(k+':'))LS.removeItem(x)}
@@ -273,12 +286,12 @@ function list(){const ks=keys();if(!ks.length){$('gr').innerHTML='<p>Nenhuma gra
 async function exp(k){const r=load(k);if(!r){st('Não consegui abrir essa gravação.');return}const f=new File([csv(r)],fname(r.h),{type:'text/csv'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st('Exportado');return}catch(e){if(e.name=='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);st('Arquivo gerado. Se nada aparecer, use Copiar.')}
-// temperaturas e barométrica mudam devagar: lê a cada 2 s e deixa o tempo para os canais rápidos
-const SL=['agua','oleo','iat','baro','tol'];
+// temperaturas, tensão e barométrica mudam devagar: lê a cada 2 s e deixa o tempo para os canais rápidos
+const SL=['agua','oleo','iat','baro','tol','bat'];
 const auto=()=>{if(pg==1&&wr&&!busy&&document.body.classList.contains('on'))live(1)};
 // kd: 0 grava a lista, 1 painel ao vivo sem guardar nada, 2 painel gravando
 async function live(kd=0){const rec=kd!=1;if(busy){if(md==1&&rec){nx=kd;run=false}else if(run)run=false;return}
- const l=C.filter(c=>(kd?pan:sel).includes(c.id)&&!(res[c.id]&&/Recusado/.test(res[c.id].err||'')));if(!l.length){st(kd?'Escolha ao menos um canal nos quadros.':'Marque ao menos um canal que responda.');return}
+ const l=C.filter(c=>sel.includes(c.id)&&!(res[c.id]&&/Recusado/.test(res[c.id].err||'')));if(!l.length){st('Marque ao menos um canal na aba Dados.');return}
  let fast=plan(l.filter(c=>!SL.includes(c.id))),slow=plan(l.filter(c=>SL.includes(c.id)));if(!fast.length){fast=slow;slow=[]}
  busy=run=true;md=kd;on(false);list();draw();lock();$('p2').disabled=false;if(rec){$('live').disabled=false;$('live').textContent=$('p2').textContent='Parar e salvar';if(kd)mm={}}let w;try{w=await navigator.wakeLock.request('screen')}catch(e){}
  const k='obdRec:'+Date.now(),h={t:Date.now(),ch:l.map(c=>c.id),n:0,s:0,rows:0},t0=performance.now();let part=[],last=t0,full='',cy=0,sl=-1e9;
@@ -299,7 +312,7 @@ $('con').onclick=()=>go(false);$('con2').onclick=()=>go(true);
 $('t1').onclick=test;$('t2').onclick=speed;$('live').onclick=()=>live(0);$('p1').onclick=()=>{mm={};vals()};$('p2').onclick=()=>live(2);$('d1').onclick=dtc;
 const tab=()=>{const n=Math.round($('sw').scrollLeft/$('sw').clientWidth);if(n==pg)return;pg=n;document.querySelectorAll('[data-g]').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));if(n!=1&&md==1)run=false;draw();auto()};
 $('sw').addEventListener('scroll',tab,{passive:true});document.querySelectorAll('[data-g]').forEach((b,i)=>b.onclick=()=>{$('sw').scrollTo({left:i*$('sw').clientWidth,behavior:'smooth'});if(i==1)auto()});
-addEventListener('resize',()=>{$('sw').scrollLeft=pg*$('sw').clientWidth});tiles();$('v0').onclick=()=>sweep(0);$('v1').onclick=()=>sweep(1);
+addEventListener('resize',()=>{$('sw').scrollLeft=pg*$('sw').clientWidth;const[c,o]=grid();if(c+o.join()!=lay)tiles()});cnt();tiles();$('v0').onclick=()=>sweep(0);$('v1').onclick=()=>sweep(1);
 $('cp').onclick=()=>copy(log.join('\n'),'Relatório copiado');
 list();draw();
 }</script></body></html>
