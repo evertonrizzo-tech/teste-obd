@@ -35,8 +35,8 @@ textarea{width:100%;height:180px;background:#0f1112;color:#d9dfe2;border:1px sol
 </style></head><body>
 <div id="top"><div id="hd"><svg id="lg" role="img" aria-label="Voker Performance" viewBox="6 4 1553 534" fill="none" stroke="#F4F4F2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19L152 347L287 19M740 19V341M943 19L740 190M843 108L979 341M1258 20H1041V338H1264M1041 122H1222M1041 227H1222M1335 341V212H1452A96 96 0 0 0 1452 20H1333L1528 341"/><circle cx="502" cy="180" r="163"/><path d="M502 180L596 86" stroke="#E63946" stroke-width="12"/><circle cx="502" cy="180" r="12" fill="#E63946" stroke="none"/><g stroke="#F4F4F2"><path transform="translate(17.0 440)" d="M0 84V0H27A23 23 0 0 1 27 46H0"/><path transform="translate(154.9 440)" d="M46 0H0V84H46M0 42H40"/><path transform="translate(288.8 440)" d="M0 84V48H29A24 24 0 0 0 29 0H0L50 84"/><path transform="translate(430.7 440)" d="M44 0H0V84M0 42H38"/><path transform="translate(562.6 440)" d="M84 42A42 42 0 1 1 0 42A42 42 0 1 1 84 42"/><path transform="translate(734.5 440)" d="M0 84V48H29A24 24 0 0 0 29 0H0L50 84"/><path transform="translate(876.4 440)" d="M0 84V0L39 58L78 0V84"/><path transform="translate(1042.3 440)" d="M0 84L34 0L68 84"/><path transform="translate(1198.2 440)" d="M0 84V0L60 84V0"/><path transform="translate(1346.1 440)" d="M68 13A42 42 0 1 0 68 71"/><path transform="translate(1502.0 440)" d="M46 0H0V84H46M0 42H40"/></g></svg><div id="st" role="status">Desconectado</div></div><div id="cx"><button id="con">Só conectar</button><button id="con2">Conectar e abrir painel</button></div><nav id="tabs"><button data-g="0" aria-pressed="true">Dados</button><button data-g="1" aria-pressed="false">Painel</button><button data-g="2" aria-pressed="false">DTCs</button></nav></div>
 <div id="sw">
-<section><h1>Audi A3 2017</h1>
-<p>Versão 6. Só altera o carro se você mandar apagar códigos. Puxe para o lado para ver o painel.</p>
+<section><h1>Voker Performance</h1>
+<p>Audi A3 2017 · Versão 6.2. Só altera o carro se você mandar apagar códigos. O painel mede sozinho; só guarda dados se você tocar em Gravar.</p>
 <button id="t1" disabled>Testar os canais</button>
 <button id="t2" disabled>Otimizar velocidade (40 s)</button>
 <button id="live" disabled>Gravar dados</button>
@@ -48,7 +48,7 @@ textarea{width:100%;height:180px;background:#0f1112;color:#d9dfe2;border:1px sol
 <p>No fim, copie e cole na conversa.</p>
 <button id="cp">Copiar relatório</button>
 <textarea id="rep" readonly aria-label="Relatório"></textarea></section>
-<section id="pn"><div id="ti"></div><div id="pb"><button id="p1" disabled>Iniciar</button><button id="p2" disabled>Iniciar e gravar</button></div></section>
+<section id="pn"><div id="ti"></div><div id="pb"><button id="p1">Zerar mín/máx</button><button id="p2" disabled>Gravar</button></div></section>
 <section><h1>Códigos de falha</h1>
 <p>Leia com a ignição ligada. Para apagar, o motor precisa estar desligado. Airbag, freios, direção, painel e gateway são só leitura aqui.</p>
 <button id="d1" disabled>Ler códigos do carro</button><div id="dt"></div></section>
@@ -64,47 +64,47 @@ let B0=.91,gg='';const C=['Motor',
 ['ped','Pedal','221070',(a,b)=>u(a,b)/10.24,'%',0],
 ['bor','Borboleta','0111',a=>a*100/255,'%',1],
 ['mar','Marcha (ECU)','22210F',(a,b)=>u(a,b),'',0],
-['tq','Torque (modelo ECU)','22437C',(a,b)=>s(a,b)*.1,'Nm',1],
+['tq','Torque (ECU)','22437C',(a,b)=>s(a,b)*.1,'Nm',1],
 ['tqsp','Torque solicitado','224380',(a,b)=>s(a,b)*.1,'Nm',1],
 ['agua','Água','0105',a=>a-40,'°C',0],
 ['oleo','Óleo do motor','22202F',(a,b)=>(u(a,b)-2731.4)/10,'°C',1],
 ['iat','Ar de admissão','010F',a=>a-40,'°C',0],
-['flap','Flap do coletor (posição)','22295C',a=>a,'',0],
+['flap','Flap do coletor','22295C',a=>a,'',0],
 'Turbo',
 ['bst','Boost (relativo)','22202A',(a,b)=>u(a,b)*.001-B0,'bar',2],
 ['boost','Boost real','22202A',(a,b)=>u(a,b)*.001,'bar abs',3],
 ['boostsp','Boost solicitado','222029',(a,b)=>u(a,b)*.001,'bar abs',3],
 ['map','Pressão no coletor','2239C0',(a,b)=>u(a,b)*.001,'bar abs',3],
-['baro','Pressão barométrica','0133',a=>a/100,'bar abs',2],
+['baro','Barométrica','0133',a=>a/100,'bar abs',2],
 ['wg','Wastegate real','2239A2',(a,b)=>u(a,b)*.01,'%',1],
 ['wgsp','Wastegate solicitada','2239A3',(a,b)=>u(a,b)*.01,'%',1],
 ['turbo','Rotação do turbo','221040',(a,b)=>u(a,b)/163.84,'mil rpm',1],
 'Combustível',
 ['baixa','Baixa real','222025',(a,b)=>u(a,b)*.001,'bar',2],
 ['baixasp','Baixa solicitada','222932',(a,b)=>u(a,b)*.001,'bar',2],
-['bomba','Bomba de baixa (comando)','222028',(a,b)=>u(a,b)*.01,'%',1],
+['bomba','Bomba de baixa','222028',(a,b)=>u(a,b)*.01,'%',1],
 ['alta','Alta real','222027',(a,b)=>u(a,b)*.1,'bar',1],
 ['altasp','Alta solicitada','22293B',(a,b)=>u(a,b)*.1,'bar',1],
-['alta2','Alta real (PID OBD)','22F423',(a,b)=>u(a,b)*.1,'bar',1],
+['alta2','Alta (PID OBD)','22F423',(a,b)=>u(a,b)*.1,'bar',1],
 ['lam','Lambda real','2210C0',(a,b)=>u(a,b)/1024,'λ',3],
 ['lamsp','Lambda solicitada','221456',(a,b)=>u(a,b)/1024,'λ',3],
 ['stft','Correção curta','0106',a=>a/1.28-100,'%',1],
 ['ltft','Correção longa','0107',a=>a/1.28-100,'%',1],
 'Ignição',
-['mis','Falhas de ignição (total)','222904',(a,b)=>u(a,b),'',0],
-['k1','Correção ignição cil. 1','22200A',(a,b)=>s(a,b)*.01,'°',2],
-['k2','Correção ignição cil. 2','22200B',(a,b)=>s(a,b)*.01,'°',2],
-['k3','Correção ignição cil. 3','22200C',(a,b)=>s(a,b)*.01,'°',2],
-['k4','Correção ignição cil. 4','22200D',(a,b)=>s(a,b)*.01,'°',2],
+['mis','Falhas de ignição','222904',(a,b)=>u(a,b),'',0],
+['k1','Correção cil. 1','22200A',(a,b)=>s(a,b)*.01,'°',2],
+['k2','Correção cil. 2','22200B',(a,b)=>s(a,b)*.01,'°',2],
+['k3','Correção cil. 3','22200C',(a,b)=>s(a,b)*.01,'°',2],
+['k4','Correção cil. 4','22200D',(a,b)=>s(a,b)*.01,'°',2],
 ['ign','Ponto de ignição','222004',(a,b)=>s(a,b)*.01,'°',2],
 'Câmbio',
-['tol','Óleo do câmbio','222104',(a,b)=>s(a,b),'°C',0],
-['c1p','Pressão embreagem 1','2238EB',(a,b)=>u(a,b)*.01,'bar',2],
-['c2p','Pressão embreagem 2','2238EA',(a,b)=>u(a,b)*.01,'bar',2],
-['c1i','Corrente embreagem 1','223835',(a,b)=>u(a,b)*.1,'mA',0],
-['c2i','Corrente embreagem 2','22383E',(a,b)=>u(a,b)*.1,'mA',0],
-['c1t','Torque embreagem 1','22382E',(a,b)=>s(a,b)/20,'Nm',0],
-['c2t','Torque embreagem 2','223838',(a,b)=>s(a,b)/20,'Nm',0],
+['tol','Óleo do câmbio','222104',(a,b)=>a>127?a-256:a,'°C',0],
+['c1p','Pressão embr. 1','2238EB',(a,b)=>u(a,b)*.01,'bar',2],
+['c2p','Pressão embr. 2','2238EA',(a,b)=>u(a,b)*.01,'bar',2],
+['c1i','Corrente embr. 1','223835',(a,b)=>u(a,b)*.1,'mA',0],
+['c2i','Corrente embr. 2','22383E',(a,b)=>u(a,b)*.1,'mA',0],
+['c1t','Torque embr. 1','22382E',(a,b)=>s(a,b)/20,'Nm',0],
+['c2t','Torque embr. 2','223838',(a,b)=>s(a,b)/20,'Nm',0],
 ['e1','Eixo de entrada 1','22380C',(a,b)=>u(a,b),'rpm',0],
 ['e2','Eixo de entrada 2','22380D',(a,b)=>u(a,b),'rpm',0]
 ].flatMap(x=>{if(typeof x=='string'){gg=x;return[]}const[id,n,q,f,un,d]=x;return[{id,n,q,f,un,d,len:f.length,g:gg,m:gg=='Câmbio'?1:0}]});
@@ -118,7 +118,7 @@ let wr,buf='',done=null,dev,busy=false,run=false,log=[],res={};
 const cn=v=>{document.body.classList.toggle('on',v);$('con').disabled=$('con2').disabled=v};
 const st=t=>{$('st').textContent=t};
 const say=t=>{log.push(t);$('rep').value=log.join('\n')};
-const on=v=>['t1','t2','live','v0','v1','p1','p2','d1'].forEach(i=>$(i).disabled=!v);
+const on=v=>['t1','t2','live','v0','v1','p2','d1'].forEach(i=>$(i).disabled=!v);
 
 function rx(e){const v=e.target.value;buf+=new TextDecoder().decode(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));if(buf.includes('>')&&done){const d=done;done=null;d()}}
 // trava: só comandos AT de configuração e pedidos de leitura (01 e 22) saem daqui
@@ -146,14 +146,14 @@ function flat(raw){const t=raw.toUpperCase(),m=t.match(/([0-9A-F]{3})\s+0:/);if(
  return t.slice(m.index+3).trim().split(/\s*[0-9A-F]:\s*/).join('').replace(/\s/g,'').slice(0,parseInt(m[1],16)*2)}
 let hd=0,lib=false;const mod=async m=>{if(hd!=m){await cmd(m?'ATSH7E1':'ATSH7E0');hd=m}};
 /* painel: até 8 canais */
-const DP=['bst','rpm','baixa','bomba','alta','lam','iat','tol'];let pg=0,mm={},ew=[],pan;try{pan=JSON.parse(localStorage.getItem('obdPan'))}catch(e){}
+const DP=['bst','rpm','baixa','bomba','alta','lam','iat','tol'];let md=-1,nx=null,hold=0,pg=0,mm={},ew=[],pan;try{pan=JSON.parse(localStorage.getItem('obdPan'))}catch(e){}
 if(!Array.isArray(pan)||pan.length!=8)pan=DP;pan=pan.map(i=>C.some(c=>c.id==i)?i:'');
-function tiles(){$('ti').replaceChildren(...pan.map((id,k)=>{const e=document.createElement('div');e.className='ti';const z=document.createElement('select');z.id='q'+k;z.disabled=run;z.setAttribute('aria-label','Canal do quadro '+(k+1));z.append(new Option('Escolher canal',''));
+function tiles(){$('ti').replaceChildren(...pan.map((id,k)=>{const e=document.createElement('div');e.className='ti';const z=document.createElement('select');z.id='q'+k;z.disabled=run&&md!=1;z.setAttribute('aria-label','Canal do quadro '+(k+1));z.append(new Option('Escolher canal',''));
   let g,o;for(const c of C){if(c.g!=g){g=c.g;o=document.createElement('optgroup');o.label=g;z.append(o)}o.append(new Option(c.n,c.id))}z.value=id;
-  z.onchange=()=>{pan[k]=z.value;try{localStorage.setItem('obdPan',JSON.stringify(pan))}catch(e){}vals()};e.append(z,document.createElement('b'),document.createElement('small'));return e}));vals()}
+  z.onchange=()=>{pan[k]=z.value;try{localStorage.setItem('obdPan',JSON.stringify(pan))}catch(e){}ew[k]=0;if(run&&md==1){nx=1;run=false}vals();auto()};e.append(z,document.createElement('b'),document.createElement('small'));return e}));vals()}
 function vals(){pan.forEach((id,k)=>{const e=$('ti').children[k];if(!e)return;const b=e.children[1],m=e.children[2],c=C.find(c=>c.id==id),r=c&&res[id];b.className=r&&r.err?'e':'';
   if(!c||!r){b.textContent=c?'–':'';m.textContent='';return}if(r.err){b.textContent=r.err;m.textContent='';return}
-  if(run){const q=mm[id]||(mm[id]=[r.v,r.v]);q[0]=Math.min(q[0],r.v);q[1]=Math.max(q[1],r.v)}const T=fm(c,r.v),w=T.length*.62+c.un.length*.29+.3;if(!run||!(ew[k]>=w))ew[k]=w;b.style.setProperty('--e',ew[k].toFixed(2));const i=document.createElement('i');i.textContent=' '+c.un;b.replaceChildren(fm(c,r.v),i);m.textContent=mm[id]?`mín ${fm(c,mm[id][0])} · máx ${fm(c,mm[id][1])}`:''})}
+  const T=fm(c,r.v),w=T.length*.62+c.un.length*.29+.3;if(!run||!(ew[k]>=w))ew[k]=w;b.style.setProperty('--e',ew[k].toFixed(2));const i=document.createElement('i');i.textContent=' '+c.un;b.replaceChildren(fm(c,r.v),i);m.textContent=mm[id]?`mín ${fm(c,mm[id][0])} · máx ${fm(c,mm[id][1])}`:''})}
 const did=c=>c.q[0]=='2'?c.q.slice(2):'F4'+c.q.slice(2);
 const frames=g=>{const n=1+g.reduce((a,c)=>a+2+c.len,0);return n<=7?1:1+Math.ceil((n-6)/7)};
 async function readG(g){ // um pedido com até 3 canais
@@ -174,7 +174,7 @@ async function connect(){
   dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV});
   dev.addEventListener('gattserverdisconnected',()=>{wr=null;run=scan=false;on(false);cn(false);st('Adaptador desconectado. Conecte de novo.');if(done){const d=done;done=null;d()}});
   st('Conectando…');const g=await dev.gatt.connect();
-  log=[];hd=0;say('Voker Performance v6 | '+new Date().toLocaleString('pt-BR'));say('Adaptador: '+(dev.name||'sem nome'));
+  log=[];hd=0;say('Voker Performance v6.2 | '+new Date().toLocaleString('pt-BR'));say('Adaptador: '+(dev.name||'sem nome'));
   let ok=false;
   for(const sv of await g.getPrimaryServices()){const cs=await sv.getCharacteristics();say('Serviço '+sv.uuid+': '+cs.map(c=>c.uuid.slice(4,8)+'['+['read','write','writeWithoutResponse','notify','indicate'].filter(k=>c.properties[k]).join(',')+']').join(' '));
    const n=cs.find(c=>c.properties.notify||c.properties.indicate),w=cs.find(c=>c.properties.write||c.properties.writeWithoutResponse);
@@ -185,10 +185,10 @@ async function connect(){
   await setup(true);
   const r=await cmd('0100',6000);say('0100: '+r);{const x=await read(C.find(c=>c.id=='baro'));if(!x.err&&x.v>.5&&x.v<1.1)B0=x.v}
   if(!/4100/.test(r.replace(/\s/g,'')))throw Error('adaptador OK, mas a ECU não respondeu. Confira a ignição.');
-  st('Conectado: '+(dev.name||'adaptador'));cn(true);on(true);
+  st('Conectado: '+(dev.name||'adaptador'));mm={};cn(true);on(true);
  }catch(e){if(dev&&dev.gatt.connected)dev.gatt.disconnect();wr=null;on(false);cn(false);st('Falhou: '+e.message);say('ERRO: '+e.message)}}
 
-async function job(f){if(busy)return;busy=true;on(false);try{await f()}catch(e){st('Falhou: '+e.message);say('ERRO: '+e.message)}busy=false;if(wr)on(true)}
+async function job(f){if(busy)return;busy=true;on(false);try{await f()}catch(e){st('Falhou: '+e.message);say('ERRO: '+e.message)}busy=false;if(wr)on(true);auto()}
 const test=()=>job(async()=>{say('\n== CANAIS ==');let n=0;for(const c of C){st('Lendo '+c.n+'…');const r=await read(c);if(!r.err)n++;say(`${c.n} | ${c.q} | ${r.err||fm(c,r.v)+' '+c.un} | ${r.raw}`);draw()}
  st(`${n} de ${C.length} canais responderam`)});
 const bench=async(l,ms)=>{const pl=plan(l);let ok=0,bad=0,n=0;const t=performance.now();while(performance.now()-t<ms&&wr&&bad<3){for(const x of await readG(pl[n++%pl.length]))x.err?bad++:ok++}
@@ -273,24 +273,32 @@ function list(){const ks=keys();if(!ks.length){$('gr').innerHTML='<p>Nenhuma gra
 async function exp(k){const r=load(k);if(!r){st('Não consegui abrir essa gravação.');return}const f=new File([csv(r)],fname(r.h),{type:'text/csv'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});st('Exportado');return}catch(e){if(e.name=='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);st('Arquivo gerado. Se nada aparecer, use Copiar.')}
-async function live(kd=0){const B=$(['live','p1','p2'][kd]),L0=B.textContent,rec=kd!=1;if(run){run=false;return}
- if(busy)return;const l=C.filter(c=>(kd?pan:sel).includes(c.id)&&!(res[c.id]&&/Recusado/.test(res[c.id].err||'')));if(!l.length){st('Marque ao menos um canal que responda.');return}
- const pl=plan(l);
- busy=run=true;on(false);list();draw();B.disabled=false;B.textContent=rec?'Parar e salvar':'Parar';if(kd){mm={};ew=[];tiles()}let w;try{w=await navigator.wakeLock.request('screen')}catch(e){}
- const k='obdRec:'+Date.now(),h={t:Date.now(),ch:l.map(c=>c.id),n:0,s:0,rows:0},t0=performance.now();let part=[],last=t0,full='',cy=0;
- const flush=()=>{if(!rec){part=[];last=performance.now();return}h.s=Math.round((performance.now()-t0)/1000);if(part.length){try{LS.setItem(k+':'+h.n,JSON.stringify(part));h.n++;h.rows+=part.length;part=[];LS.setItem(k,JSON.stringify(h))}catch(e){full='Memória cheia: exporte e apague gravações antigas.';run=false}}last=performance.now()};
+// temperaturas e barométrica mudam devagar: lê a cada 2 s e deixa o tempo para os canais rápidos
+const SL=['agua','oleo','iat','baro','tol'];
+const auto=()=>{if(pg==1&&wr&&!busy&&document.body.classList.contains('on'))live(1)};
+// kd: 0 grava a lista, 1 painel ao vivo sem guardar nada, 2 painel gravando
+async function live(kd=0){const rec=kd!=1;if(busy){if(md==1&&rec){nx=kd;run=false}else if(run)run=false;return}
+ const l=C.filter(c=>(kd?pan:sel).includes(c.id)&&!(res[c.id]&&/Recusado/.test(res[c.id].err||'')));if(!l.length){st(kd?'Escolha ao menos um canal nos quadros.':'Marque ao menos um canal que responda.');return}
+ let fast=plan(l.filter(c=>!SL.includes(c.id))),slow=plan(l.filter(c=>SL.includes(c.id)));if(!fast.length){fast=slow;slow=[]}
+ busy=run=true;md=kd;on(false);list();draw();lock();$('p2').disabled=false;if(rec){$('live').disabled=false;$('live').textContent=$('p2').textContent='Parar e salvar';if(kd)mm={}}let w;try{w=await navigator.wakeLock.request('screen')}catch(e){}
+ const k='obdRec:'+Date.now(),h={t:Date.now(),ch:l.map(c=>c.id),n:0,s:0,rows:0},t0=performance.now();let part=[],last=t0,full='',cy=0,sl=-1e9;
+ const flush=()=>{if(!rec)return;h.s=Math.round((performance.now()-t0)/1000);if(part.length){try{LS.setItem(k+':'+h.n,JSON.stringify(part));h.n++;h.rows+=part.length;part=[];LS.setItem(k,JSON.stringify(h))}catch(e){full='Memória cheia: exporte e apague gravações antigas.';run=false}}last=performance.now()};
  let err='';
- try{while(run&&wr){const row=Array(l.length*2).fill(null);let got=false;for(const g of pl){if(!run||!wr)break;const x=await readG(g),t=(performance.now()-t0)/1000;if(!wr)break;g.forEach((c,i)=>{const k=l.indexOf(c)*2;row[k]=+t.toFixed(3);row[k+1]=x[i].err?null:+x[i].v.toFixed(3)});got=true;draw()}
-   if(got)part.push(row)
-   if(performance.now()-last>3000)flush();const ss=Math.round((performance.now()-t0)/1000);cy++;st(rec?`Gravando ${ss} s · ${h.rows+part.length} linhas`:`Ao vivo · ${(cy/Math.max(1,ss)).toFixed(1).replace('.',',')} atualizações/s`)}}catch(e){err=e.message}
- flush();run=busy=false;try{w&&w.release()}catch(e){}B.textContent=L0;if(wr)on(true);draw();list();tiles();
- st(full||(!rec?(wr?'Painel parado':'Conexão caiu'):wr?`Gravação salva: ${h.rows} linhas em ${h.s} s`:`Conexão caiu. Salvei ${h.rows} linhas.`)+(err&&wr?' ('+err+')':''))}
+ try{while(run&&wr){const row=Array(l.length*2).fill(null);let got=false,pl=fast;if(slow.length&&performance.now()-sl>2000){pl=fast.concat(slow);sl=performance.now()}
+   for(const g of pl){if(!run||!wr)break;const x=await readG(g),t=(performance.now()-t0)/1000;if(!wr)break;g.forEach((c,i)=>{const k=l.indexOf(c)*2,v=x[i].v;row[k]=+t.toFixed(3);row[k+1]=x[i].err?null:+v.toFixed(3);if(!x[i].err){const q=mm[c.id]||(mm[c.id]=[v,v]);q[0]=Math.min(q[0],v);q[1]=Math.max(q[1],v)}});got=true;draw()}
+   if(rec&&got)part.push(row)
+   if(rec&&performance.now()-last>3000)flush();const ss=(performance.now()-t0)/1000;cy++;if(performance.now()>hold)st(rec?`Gravando ${Math.round(ss)} s · ${h.rows+part.length} linhas`:`Ao vivo, sem gravar · ${(cy/Math.max(.5,ss)).toFixed(1).replace('.',',')}/s`)}}catch(e){err=e.message}
+ flush();run=busy=false;md=-1;const n=nx;nx=null;try{w&&w.release()}catch(e){}$('live').textContent='Gravar dados';$('p2').textContent='Gravar';if(wr)on(true);draw();list();lock();
+ if(rec||!wr||err||full){hold=performance.now()+4000;st(full||(!rec?(wr?'Painel parou':'Conexão caiu'):wr?`Gravação salva: ${h.rows} linhas em ${h.s} s`:`Conexão caiu. Salvei ${h.rows} linhas.`)+(err&&wr?' ('+err+'). Toque em Painel para voltar':''))}
+ else if(pg!=1&&n==null)st('Conectado');
+ if(wr&&!err){if(n!=null)live(n);else auto()}}
+const lock=()=>document.querySelectorAll('.ti select').forEach(z=>z.disabled=run&&md!=1);
 async function copy(x,ok){try{await navigator.clipboard.writeText(x);st(ok)}catch(e){$('rep').value=x;$('rep').focus();$('rep').setSelectionRange(0,x.length);st('Selecione o texto no campo Relatório e copie.')}}
-const go=async p=>{$('con').disabled=$('con2').disabled=true;const c=connect();if(p)$('sw').scrollTo({left:$('sw').clientWidth,behavior:'smooth'});await c;if(!wr)cn(false);else if(p)live(1)};
+const go=async p=>{$('con').disabled=$('con2').disabled=true;const c=connect();if(p)$('sw').scrollTo({left:$('sw').clientWidth,behavior:'smooth'});await c;if(!wr)cn(false);else if(p&&!busy)live(1);else auto()};
 $('con').onclick=()=>go(false);$('con2').onclick=()=>go(true);
-$('t1').onclick=test;$('t2').onclick=speed;$('live').onclick=()=>live(0);$('p1').onclick=()=>live(1);$('p2').onclick=()=>live(2);$('d1').onclick=dtc;
-const tab=()=>{const n=Math.round($('sw').scrollLeft/$('sw').clientWidth);if(n==pg)return;pg=n;document.querySelectorAll('[data-g]').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));draw()};
-$('sw').addEventListener('scroll',tab,{passive:true});document.querySelectorAll('[data-g]').forEach((b,i)=>b.onclick=()=>$('sw').scrollTo({left:i*$('sw').clientWidth,behavior:'smooth'}));
+$('t1').onclick=test;$('t2').onclick=speed;$('live').onclick=()=>live(0);$('p1').onclick=()=>{mm={};vals()};$('p2').onclick=()=>live(2);$('d1').onclick=dtc;
+const tab=()=>{const n=Math.round($('sw').scrollLeft/$('sw').clientWidth);if(n==pg)return;pg=n;document.querySelectorAll('[data-g]').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));if(n!=1&&md==1)run=false;draw();auto()};
+$('sw').addEventListener('scroll',tab,{passive:true});document.querySelectorAll('[data-g]').forEach((b,i)=>b.onclick=()=>{$('sw').scrollTo({left:i*$('sw').clientWidth,behavior:'smooth'});if(i==1)auto()});
 addEventListener('resize',()=>{$('sw').scrollLeft=pg*$('sw').clientWidth});tiles();$('v0').onclick=()=>sweep(0);$('v1').onclick=()=>sweep(1);
 $('cp').onclick=()=>copy(log.join('\n'),'Relatório copiado');
 list();draw();
